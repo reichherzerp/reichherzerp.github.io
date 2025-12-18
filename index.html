@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Patrick Reichherzer | AI for Science | Princeton · Oxford</title>
+    <meta name="description" content="Patrick Reichherzer - Postdoctoral researcher developing physics-informed machine learning methods. Diffusion models, graph neural networks, real-time astronomy infrastructure. Princeton DAAD Fellow, Oxford DFG Walter Benjamin Fellow.">
+    <meta name="keywords" content="Patrick Reichherzer, AI for Science, physics-informed machine learning, diffusion models, cosmic rays, IceCube, Astro-COLIBRI, Princeton, Oxford, astroparticle physics">
+    <meta name="author" content="Patrick Reichherzer">
+    <meta property="og:title" content="Patrick Reichherzer | AI for Science">
+    <meta property="og:description" content="Postdoctoral researcher developing physics-informed machine learning methods at Princeton and Oxford.">
+    <meta property="og:image" content="cover.png">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://reichherzerp.github.io/">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Patrick Reichherzer",
+      "jobTitle": "Postdoctoral Researcher",
+      "affiliation": [
+        {"@type": "Organization", "name": "Princeton University"},
+        {"@type": "Organization", "name": "University of Oxford"}
+      ],
+      "url": "https://reichherzerp.github.io/",
+      "sameAs": [
+        "https://scholar.google.com/citations?user=y5kPYcUAAAAJ",
+        "https://github.com/reichherzerp",
+        "https://www.linkedin.com/in/patrick-reichherzer/"
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --color-bg: #fafafa;
+            --color-text: #111;
+            --color-text-muted: #555;
+            --color-text-light: #777;
+            --color-accent: #059669;
+            --color-link: #0066cc;
+            --color-border: #e0e0e0;
+            --font-serif: 'Newsreader', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --max-width: 860px;
+            --nav-height: 60px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 90px; 
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-bg);
+        }
+
+        a { color: var(--color-link); text-decoration: none; transition: color 0.2s; }
+        a:hover { text-decoration: underline; color: var(--color-accent); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 250, 250, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            height: var(--nav-height);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        .nav-name:hover { text-decoration: none; color: var(--color-text); }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover { color: var(--color-accent); text-decoration: none; }
+
+        /* Main */
+        main {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 100px 24px 60px;
+        }
+
+        /* Hero */
+        .hero { margin-bottom: 40px; }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 18px;
+        }
+
+        .hero-intro {
+            color: #444;
+            max-width: 680px;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Logo Strip */
+        .logo-section-title {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-text-light);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .logo-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            padding: 24px 0 42px;
+            margin-bottom: 48px;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .logo-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-item img {
+            height: 36px;
+            width: auto;
+            max-width: 60px;
+            object-fit: contain;
+            opacity: 0.5;
+            filter: grayscale(100%);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo-item:hover img {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.7);
+        }
+
+        .logo-tooltip {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: white;
+            background: #222;
+            padding: 5px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .logo-item:hover .logo-tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(12px);
+        }
+
+        /* Research Section */
+        .research-section {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .research-header {
+            display: grid;
+            grid-template-columns: 1fr 160px;
+            gap: 32px;
+            margin-bottom: 24px;
+            align-items: start;
+        }
+
+        .research-tag {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: 12px;
+        }
+
+        .research-section h2 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 14px;
+            line-height: 1.25;
+            color: #000;
+        }
+
+        .research-abstract {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.75;
+        }
+
+        .research-figure {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f0f0f0;
+            border: 1px solid #eee;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-shrink: 0;
+        }
+
+        .research-section:hover .research-figure {
+            border-radius: 12px;
+            transform: rotate(-2deg) scale(1.02);
+        }
+
+        .research-figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .research-figure.contain img {
+            object-fit: contain;
+            padding: 20px;
+            background: white;
+        }
+        
+        .research-figure.code-icon {
+            background: #1f2937; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+
+        /* Papers Section */
+        .papers-section {
+            margin: 28px 0;
+            padding: 24px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .papers-title {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-light);
+            margin-bottom: 16px;
+        }
+
+        .papers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .paper-card {
+            padding: 16px 18px;
+            background: #fafafa;
+            border-radius: 8px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .paper-card:hover {
+            border-left-color: var(--color-accent);
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+
+        .paper-card.featured {
+            background: #fefce8;
+            border-left-color: #ca8a04;
+        }
+        .paper-card.featured:hover { background: #fef9c3; }
+
+        .paper-card .paper-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            color: #222;
+        }
+
+        .paper-card .paper-authors {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+            margin-bottom: 6px;
+        }
+
+        .paper-card .paper-authors strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .paper-card .paper-meta {
+            font-size: 0.7rem;
+            color: var(--color-text-light);
+        }
+        
+        .paper-card .paper-meta a { margin-right: 10px; }
+
+        .paper-card.full-width { grid-column: 1 / -1; }
+
+        /* Paper with cover thumbnail */
+        .paper-card.with-cover {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .paper-card .cover-thumb {
+            width: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .paper-card .cover-thumb img { width: 100%; height: auto; display: block; }
+
+        /* Awards & Badges */
+        .method-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: white;
+            background: #6366f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-right: 6px;
+            vertical-align: middle;
+            transform: translateY(-1px);
+        }
+
+        .collab-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-text);
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-right: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .collab-badge:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .collab-badge img {
+            height: 16px;
+            width: auto;
+            opacity: 0.8;
+        }
+
+        .funding-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .funding-row .funding-label {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-light);
+        }
+
+        .funder {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .funder img {
+            height: 20px;
+            opacity: 0.6;
+            filter: grayscale(80%);
+            transition: all 0.2s;
+        }
+        .funder:hover img { opacity: 1; filter: grayscale(0%); }
+
+        .funder span {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .funder-detail {
+            font-size: 0.65rem;
+            color: var(--color-text-light);
+            margin-left: 2px;
+        }
+
+        .awards-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+
+        .award-badge-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 8px 14px;
+            border-radius: 20px;
+            flex-wrap: wrap;
+        }
+
+        .award-badge-group .award-logo { height: 18px; width: auto; }
+        .award-badge-group strong { color: var(--color-text); font-weight: 600; }
+
+        .award-buttons { display: flex; gap: 6px; margin-left: 6px; }
+        
+        .award-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            background: white;
+            border: 1px solid #bbf7d0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .award-btn:hover { background: #dcfce7; text-decoration: none; }
+
+        /* Talk Links */
+        .paper-talks { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        
+        .talk-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            background: #374151;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .talk-link:hover { background: var(--color-accent); text-decoration: none; }
+        .talk-link.youtube:hover { background: #dc2626; }
+
+        /* Contact */
+        .contact-section {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .contact-section h2 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item { margin-bottom: 16px; }
+        
+        .contact-item strong {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-text-light);
+            margin-bottom: 4px;
+        }
+
+        footer {
+            margin-top: 60px;
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .nav-links { gap: 16px; }
+            .nav-links a { font-size: 0.8rem; }
+            
+            main { padding-top: 80px; }
+            
+            .research-header { grid-template-columns: 1fr; gap: 20px; }
+            .research-figure { width: 120px; height: 120px; margin: 0 auto; }
+            
+            .papers-grid { grid-template-columns: 1fr; }
+            
+            .paper-card.with-cover { grid-template-columns: 1fr; }
+            .paper-card .cover-thumb { width: 100%; max-width: 200px; height: auto; }
+            
+            .contact-grid { grid-template-columns: 1fr; gap: 16px; }
+            
+            .logo-strip { gap: 20px; }
+            .logo-item img { max-width: 45px; }
+            
+            .awards-row { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* Print styles */
+        @media print {
+            nav { display: none; }
+            main { padding-top: 20px; }
+            .research-section { break-inside: avoid; }
+            .logo-item:hover img { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-name">Patrick Reichherzer</a>
+            <ul class="nav-links">
+                <li><a href="#research">Research</a></li>
+                <li><a href="#software">Software</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Patrick Reichherzer</h1>
+            <p class="hero-subtitle">AI for Science | Plasma-Astrophysics</p>
+            <p class="hero-intro">
+                Developing machine learning methods—diffusion models, graph neural networks, attention architectures—grounded in physics. My work exploits the deep mathematical connection between physical transport processes and generative AI to build models that respect physical structure. I also founded MatxMate GmbH and Astro-COLIBRI, real-time infrastructure enabling multi-messenger discoveries worldwide.
+            </p>
+            <div class="hero-links">
+                <a target="_blank" href="https://scholar.google.com/citations?user=y5kPYcUAAAAJ">Google Scholar</a>
+                <a target="_blank" href="https://github.com/reichherzerp">GitHub</a>
+                <a target="_blank" href="https://www.linkedin.com/in/patrick-reichherzer/">LinkedIn</a>
+                <a target="_blank" href="mailto:patrick.reichherzer@physics.ox.ac.uk">Email</a>
+            </div>
+        </header>
+
+        <div class="logo-strip" aria-label="Affiliations and Fellowships">
+            <a target="_blank" href="https://www.princeton.edu" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Princeton_seal.svg/330px-Princeton_seal.svg.png" alt="Princeton University">
+                <span class="logo-tooltip">DAAD Fellow — Princeton U</span>
+            </a>
+            <a target="_blank" href="https://www.ox.ac.uk" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Oxford-University-Circlet.svg/200px-Oxford-University-Circlet.svg.png" alt="University of Oxford">
+                <span class="logo-tooltip">DFG Walter Benjamin Fellow — Oxford U</span>
+            </a>
+            <a target="_blank" href="https://www.cea.fr/english/Pages/Welcome.aspx" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/LOGO_CEA_ORIGINAL_2022.svg/langfr-330px-LOGO_CEA_ORIGINAL_2022.svg.png" alt="CEA Paris-Saclay">
+                <span class="logo-tooltip">ADI Cotutelle Fellow — CEA Paris-Saclay</span>
+            </a>
+            <a target="_blank" href="https://www.universite-paris-saclay.fr" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Logo_Universit%C3%A9_Paris-Saclay_%28ComUE%29.svg/500px-Logo_Universit%C3%A9_Paris-Saclay_%28ComUE%29.svg.png" alt="Université Paris-Saclay">
+                <span class="logo-tooltip">Joint PhD — U Paris-Saclay</span>
+            </a>
+            <a target="_blank" href="https://www.ruhr-uni-bochum.de" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/de/thumb/4/4c/Rublogo.svg/500px-Rublogo.svg.png" alt="Ruhr University Bochum">
+                <span class="logo-tooltip">Joint PhD & M.Sc. — RUB</span>
+            </a>
+            <a target="_blank" href="https://www.lindau-nobel.org/" class="logo-item">
+                <img src="https://sciathon.org/wp-content/uploads/2020/11/LNLM-Logo-Komplett-Schwarz-Transparenter-Hintergrund.png" alt="Lindau Nobel Laureate Meetings">
+                <span class="logo-tooltip">Alumni — Lindau Nobel Laureate Meetings</span>
+            </a>
+            <a target="_blank" href="https://www.wisc.edu" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/University_of_Wisconsin-Madison_logo.svg/500px-University_of_Wisconsin-Madison_logo.svg.png" alt="University of Wisconsin-Madison">
+                <span class="logo-tooltip">DAAD PROMOS Fellow — UW-Madison</span>
+            </a>
+            <a target="_blank" href="https://www.kth.se" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/e0/KTH_Royal_Institute_of_Technology_logo.svg/200px-KTH_Royal_Institute_of_Technology_logo.svg.png" alt="KTH Royal Institute of Technology">
+                <span class="logo-tooltip">ERASMUS — KTH</span>
+            </a>
+            <a target="_blank" href="https://www.kit.edu" class="logo-item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Logo_KIT.svg/200px-Logo_KIT.svg.png" alt="Karlsruhe Institute of Technology">
+                <span class="logo-tooltip">B.Sc. — KIT</span>
+            </a>
+        </div>
+
+        <div id="research">
+            
+            <section class="research-section">
+                <div class="research-header">
+                    <div>
+                        <span class="research-tag">● Physics-Informed Generative Models</span>
+                        <h2>Diffusion: From Cosmic Rays to Score-Based Generative AI</h2>
+                        <p class="research-abstract">
+                            Physical diffusion and generative diffusion models share the same mathematical foundation: both evolve probability distributions via stochastic differential equations—the Fokker-Planck equation in plasma physics, the score function in ML. This connection works in both directions: diffusion theory informs better variance schedules for generative models, while ML accelerates physical transport simulations. Current work applies physics-informed diffusion models to turbulence reconstruction for NASA's Helioswarm mission.
+                        </p>
+                    </div>
+                    <div class="research-figure contain">
+                        <img src="images/diffusion-connection.png" alt="Mathematical connection between physical diffusion and generative AI">
+                    </div>
+                </div>
+
+                <div class="papers-section">
+                    <div class="papers-title">Selected Work</div>
+                    <div class="papers-grid">
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">U-Net</span> <span class="method-badge">Diffusion</span> Generative Diffusion Surrogates with Analytical Variance Schedule</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong> et al. · Under Review</div>
+                            <div class="paper-meta">2025</div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">U-Net</span> <span class="method-badge">Diffusion</span> ML-Driven Turbulence Reconstruction for NASA Helioswarm</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong> et al.</div>
+                            <div class="paper-meta">In Preparation · Princeton 2025</div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title">Open Issues in Non-Gaussian Transport and Acceleration of Charged Energetic Particles in Space and Astrophysical Plasmas</div>
+                            <div class="paper-authors">F. Effenberger, D. Walter, ... <strong>P. Reichherzer</strong>, ... G. Zimbardo (14 authors)</div>
+                            <div class="paper-meta">
+                                Space Sci. Rev. (2025) · 
+                                <a target="_blank" href="https://doi.org/10.1007/s11214-025-01156-8">[paper]</a>
+                            </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title">Regimes of Cosmic-Ray Diffusion in Galactic Turbulence</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, L. Merten, J. Dörner, J. Becker Tjus, M.J. Pueschel, E.G. Zweibel</div>
+                            <div class="paper-meta">
+                                SN Appl. Sci. 4, 15 (2022) · 
+                                <a target="_blank" href="https://doi.org/10.1007/s42452-021-04891-z">[paper]</a>
+                                <a target="_blank" href="https://arxiv.org/abs/2104.13093">[arXiv]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="funding-row">
+                    <span class="funding-label">Funding</span>
+                    <div class="funder">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Deutscher_Akademischer_Austauschdienst_logo.svg/500px-Deutscher_Akademischer_Austauschdienst_logo.svg.png" alt="DAAD">
+                        <span>DAAD PostDoc Fellowship</span>
+                        <span class="funder-detail">@ Princeton</span>
+                    </div>
+                    <div class="funder">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/200px-Google_2015_logo.svg.png" alt="Google">
+                        <span>Cloud GPU Grant</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="research-section">
+                <div class="research-header">
+                    <div>
+                        <span class="research-tag">● Deep Learning for Science</span>
+                        <h2>Neural Networks for Complex Scientific Data</h2>
+                        <p class="research-abstract">
+                            Scientific data has rich structure—sparse detector hits, particle trajectories, time-series signals—that generic ML often ignores. Graph neural networks can reconstruct neutrino events from the irregular geometry of IceCube's South Pole detector. Attention mechanisms enable real-time classification in streaming data. Physics-informed constraints improve generalization where labeled data is scarce. The underlying question: how do we build architectures that respect the structure of scientific problems?
+                        </p>
+                    </div>
+                    <div class="research-figure">
+                         <img src="images/aime2025.png" alt="Deep learning architectures for scientific data">
+                    </div>
+                </div>
+
+                <div class="papers-section">
+                    <div class="papers-title">Selected Publications</div>
+                    <div class="papers-grid">
+                        <div class="paper-card featured full-width with-cover">
+                            <div class="cover-thumb">
+                                 <img src="cover.png" alt="Nature Astronomy March 2025 Cover">
+                            </div>
+                            <div>
+                                <div class="paper-title">Efficient Micromirror Confinement of Sub-TeV Cosmic Rays in Galaxy Clusters</div>
+                                <div class="paper-authors"><strong>P. Reichherzer</strong>, A.F.A. Bott, R.J. Ewart, G. Gregori, P. Kempski, M.W. Kunz, A.A. Schekochihin</div>
+                                <div class="paper-meta">
+                                    Nature Astronomy 9, 438–448 (2025) · Cover Story · 
+                                    <a target="_blank" href="https://www.nature.com/articles/s41550-024-02442-1">[paper]</a>
+                                    <a target="_blank" href="https://arxiv.org/abs/2311.01497">[arXiv]</a>
+                                </div>
+                                <div class="paper-talks">
+                                    <a target="_blank" href="https://www.ias.edu/video/micromirror-confinement-sub-tev-cosmic-rays-galaxy-clusters" class="talk-link" target="_blank">
+                                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                                        IAS Seminar (Apr 2024)
+                                    </a>
+                                    <a target="_blank" href="https://cassyni.com/events/GFtPAXgeRbu52AsHfKfwkR" class="talk-link">
+                                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                                        JPP Colloquium (Dec 2025)
+                                    </a>
+                                    <a target="_blank" href="https://artofsci.princeton.edu/2025-art-of-science-exhibition/#group-3" class="talk-link" style="background: #9333ea;">
+                                        <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        Art of Science Winner (May 2025)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">GNN</span> Graph Neural Networks for Low-Energy Event Classification & Reconstruction in IceCube</div>
+                            <div class="paper-authors">IceCube Collaboration (incl. <strong>P. Reichherzer</strong>)</div>
+                            <div class="paper-meta">
+                                JINST 17, P11003 (2022) · 
+                                <a target="_blank" href="https://doi.org/10.1088/1748-0221/17/11/P11003">[paper]</a>
+                            </div>
+                        </div>
+
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">CNN</span> Atmospheric Neutrino Oscillation Parameters Using 9.3 Years of IceCube DeepCore Data</div>
+                            <div class="paper-authors">IceCube Collaboration (incl. <strong>P. Reichherzer</strong>)</div>
+                            <div class="paper-meta">
+                                Phys. Rev. Lett. 134, 091801 (2025) · 
+                                <a target="_blank" href="https://doi.org/10.1103/PhysRevLett.134.091801">[paper]</a>
+                                <a target="_blank" href="https://arxiv.org/abs/2405.02163">[arXiv]</a>
+                            </div>
+                        </div>
+
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">Attention-CRNN</span> Preventing Syringe Swap Errors: A Real-Time Mobile AI Solution</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, V. Restrepo Schild, O. Dare, S. Webster-Edge</div>
+                            <div class="paper-meta">
+                                AIME 2025 · LNCS 15735 · 
+                                <a target="_blank" href="https://doi.org/10.1007/978-3-031-95841-0_60">[paper]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="awards-row">
+                        <div class="award-badge-group">
+                            <img src="https://sciathon.org/wp-content/uploads/2020/11/LNLM-Logo-Komplett-Schwarz-Transparenter-Hintergrund.png" alt="Lindau Nobel Laureate Meetings" class="award-logo">
+                            <span><strong>Lindau Sciathon Winner</strong> · Innovative Applications of Medical Research · 2023</span>
+                            <div class="award-buttons">
+                                <a target="_blank" href="https://sciathon.org/project/biosheets-combining-biotechnology-and-polymer-science/" class="award-btn">
+                                    <svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                    Team
+                                </a>
+                                <a target="_blank" href="https://www.lindau-nobel.org/wp-content/uploads/2023/06/PR-Sciathon-Finals-EN.pdf" class="award-btn">
+                                    <svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                                    Press
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="funding-row">
+                    <span class="funding-label">Funding</span>
+                    <div class="funder">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/DFG-logo-blau.svg/200px-DFG-logo-blau.svg.png" alt="DFG">
+                        <span>Walter Benjamin Fellowship</span>
+                        <span class="funder-detail">@ Oxford</span>
+                    </div>
+                    <div class="funder">
+                        <img src="https://upload.wikimedia.org/wikipedia/de/thumb/4/4c/Rublogo.svg/200px-Rublogo.svg.png" alt="RUB">
+                        <span>Gateway Fellowship</span>
+                        <span class="funder-detail">@ Oxford</span>
+                    </div>
+                    <div class="funder">
+                        <img src="https://sciathon.org/wp-content/uploads/2020/11/LNLM-Logo-Komplett-Schwarz-Transparenter-Hintergrund.png" alt="Lindau" style="height: 18px;">
+                        <span>Lindau Nobel Laureate Meetings</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="research-section">
+                <div class="research-header">
+                    <div>
+                        <span class="research-tag">● Real-Time Scientific Infrastructure</span>
+                        <h2>Multi-Messenger Astronomy Pipelines</h2>
+                        <p class="research-abstract">
+                            When a gamma-ray burst or gravitational wave event occurs, astronomers have minutes—sometimes seconds—to coordinate follow-up observations. Astro-COLIBRI is a real-time platform connecting alerts from major observatories into unified workflows. Originally developed during my PhD and now maintained by a <a target="_blank" href="https://astro-colibri.science/team">growing team</a>, the platform serves over 1,000 monthly active users with integrations across major experiments.
+                        </p>
+                    </div>
+                    <div class="research-figure">
+                         <img src="images/astro-colibri.png" alt="Astro-COLIBRI multi-messenger astronomy platform">
+                    </div>
+                </div>
+
+                <div class="papers-section">
+                    <div class="papers-title">Platform & Publications</div>
+                    <div class="papers-grid">
+                        <div class="paper-card">
+                            <div class="paper-title">Astro-COLIBRI—The COincidence LIBrary for Real-time Inquiry for Multimessenger Astrophysics</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, F. Schüssler, V. Lefranc, A. Yusafzai, A.K. Alkan, H. Ashkar, J. Becker Tjus</div>
+                            <div class="paper-meta">
+                                ApJS 256, 5 (2021) · 
+                                <a target="_blank" href="https://doi.org/10.3847/1538-4365/ac1517">[paper]</a>
+                                <a target="_blank" href="https://arxiv.org/abs/2109.01672">[arXiv]</a>
+                            </div>
+                        </div>
+
+                        <div class="paper-card">
+                            <div class="paper-title">Astro-COLIBRI 2—An Advanced Platform for Real-Time Multi-Messenger Discoveries</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, F. Schüssler, V. Lefranc, J. Becker Tjus, J. Mourier, A.K. Alkan</div>
+                            <div class="paper-meta">
+                                Galaxies 11(1), 22 (2023) · 
+                                <a target="_blank" href="https://doi.org/10.3390/galaxies11010022">[paper]</a>
+                                <a target="_blank" href="https://arxiv.org/abs/2212.00805">[arXiv]</a>
+                            </div>
+                        </div>
+                        
+                        <div class="paper-card">
+                            <div class="paper-title">Astro-COLIBRI Platform</div>
+                            <div class="paper-authors">Founder & Lead Developer (2020–2023)</div>
+                            <div class="paper-meta">
+                                1,000+ monthly users · 
+                                <a target="_blank" href="https://astro-colibri.science">[web]</a>
+                                <a target="_blank" href="https://apps.apple.com/us/app/astro-colibri/id1576668763">[iOS]</a>
+                                <a target="_blank" href="https://play.google.com/store/apps/details?id=science.astro.colibri">[Android]</a>
+                            </div>
+                            <div class="paper-talks">
+                                <a target="_blank" href="https://www.youtube.com/channel/UClDhbN-S_nMPLoVxLF6ouIQ" class="talk-link youtube">
+                                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                                    YouTube Tutorials
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="paper-card">
+                            <div class="paper-title">Press Coverage & Workshops</div>
+                            <div class="paper-authors">SETI Institute · CNET · yearly Workshops (since 2022)</div>
+                            <div class="paper-meta">
+                                <a target="_blank" href="https://www.seti.org/news-archive/news-archive-detail/?id=5464">[SETI]</a>
+                                <a target="_blank" href="https://www.cnet.com/science/space/record-breaking-gamma-ray-burst-leaves-astrophysicists-in-awe">[CNET]</a>
+                                <a target="_blank" href="https://www.research-school.rub.de/doctoral-researchers/funding-for-internationalization/project-international-event/funded-international-events/1st-astro-colibri-multi-messenger-astrophysics-workshop">[Workshop]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="funding-row">
+                    <span class="funding-label">Integrations</span>
+                    <a target="_blank" href="https://www.svom.eu/en/home/" class="collab-badge">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Logosvom.jpg/500px-Logosvom.jpg" alt="SVOM" style="height: 14px;">
+                        SVOM
+                    </a>
+                    <a target="_blank" href="https://www.mpi-hd.mpg.de/hfm/HESS/" class="collab-badge">
+                        <img src="https://www.mpi-hd.mpg.de/HESS/HESS_Logo_Rot_RGB.jpg" alt="H.E.S.S." style="height: 18px; border-radius: 2px;">
+                        H.E.S.S.
+                    </a>
+                    <a target="_blank" href="https://www.cta-observatory.org/" class="collab-badge">
+                        <img src="https://avatars.githubusercontent.com/u/13019529?s=200&v=4" alt="CTAO" style="height: 16px;">
+                        CTAO
+                    </a>
+                    <a target="_blank" href="https://unistellar.com/" class="collab-badge">
+                        <img src="https://www.eu-startups.com/wp-content/uploads/2022/01/8NjOy343_400x400.jpg" alt="Unistellar" style="height: 14px;">
+                        Unistellar
+                    </a>
+                </div>
+            </section>
+
+            <section class="research-section" id="software">
+                <div class="research-header">
+                    <div>
+                        <span class="research-tag">● Open Source Scientific Software</span>
+                        <h2>Simulation Frameworks & Tools</h2>
+                        <p class="research-abstract">
+                            Reproducible science requires robust, well-documented software. CRPropa is the leading cosmic ray propagation framework used by research groups worldwide. PropPy enables fast transport simulations via correlated random walks. Together, these tools—with over 1,000 commits—accelerate discoveries in astroparticle physics.
+                        </p>
+                    </div>
+                    <div class="research-figure">
+                        <img src="images/architecture.png" alt="Software architecture diagram">
+                   </div>
+                </div>
+
+                <div class="papers-section">
+                    <div class="papers-title">Key Projects</div>
+                    <div class="papers-grid">
+                        <div class="paper-card">
+                            <div class="paper-title">CRPropa 3.2—An Advanced Framework for High-Energy Particle Propagation</div>
+                            <div class="paper-authors">R. Alves Batista, J. Becker Tjus, ... <strong>P. Reichherzer</strong> et al. (17 authors)</div>
+                            <div class="paper-meta">
+                                JCAP 09, 035 (2022) · 202 commits · 
+                                <a target="_blank" href="https://doi.org/10.1088/1475-7516/2022/09/035">[paper]</a>
+                                <a target="_blank" href="https://github.com/CRPropa/CRPropa3">[GitHub]</a>
+                                <a target="_blank" href="https://crpropa.github.io/">[docs]</a>
+                            </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title">PropPy—Correlated Random Walk Propagation of Cosmic Rays in Magnetic Turbulence</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, J. Becker Tjus</div>
+                            <div class="paper-meta">
+                                JOSS 7(74), 4243 (2022) · 793 commits · 
+                                <a target="_blank" href="https://doi.org/10.21105/joss.04243">[paper]</a>
+                                <a target="_blank" href="https://github.com/reichherzerp/PropPy">[GitHub]</a>
+                            </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">Symbolic Regression</span> Φ-SO: Physical Symbolic Optimization</div>
+                            <div class="paper-authors">Contributor · PyTorch</div>
+                            <div class="paper-meta">
+                                <a target="_blank" href="https://github.com/WassimTenachi/PhySO">[GitHub]</a>
+                            </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title"><span class="method-badge">LLM API</span> Astro-COLIBRI Backend</div>
+                            <div class="paper-authors">Founder & Architect</div>
+                            <div class="paper-meta">AWS + Firebase · AI-powered alert summaries
+                                <a target="_blank" href="https://astro-colibri.science/apidoc">[documentation]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="papers-section">
+                    <div class="papers-title">Additional First-Author Publications</div>
+                    <div class="papers-grid">
+                        <div class="paper-card">
+                            <div class="paper-title">Turbulence-Level Dependence of Cosmic Ray Parallel Diffusion</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, J. Becker Tjus, E.G. Zweibel, L. Merten, M.J. Pueschel</div>
+                            <div class="paper-meta">
+                                MNRAS 498, 5051–5064 (2020) · 
+                                <a target="_blank" href="https://doi.org/10.1093/mnras/staa2533">[paper]</a>
+                                <a target="_blank" href="https://arxiv.org/abs/1910.07528">[arXiv]</a>
+                            </div>
+                        </div>
+                        <div class="paper-card">
+                            <div class="paper-title">Anisotropic Cosmic Ray Diffusion in Isotropic Kolmogorov Turbulence</div>
+                            <div class="paper-authors"><strong>P. Reichherzer</strong>, J. Becker Tjus, E.G. Zweibel, L. Merten, M.J. Pueschel</div>
+                            <div class="paper-meta">
+                                MNRAS 514, 2658–2666 (2022) · 
+                                <a target="_blank" href="https://doi.org/10.1093/mnras/stac1408">[paper]</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <section class="contact-section" id="contact">
+            <h2>Contact</h2>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <a href="mailto:patrick.reichherzer@physics.ox.ac.uk">patrick.reichherzer@physics.ox.ac.uk</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Current Position</strong>
+                        DAAD Postdoc Fellow
+                    </div>
+                    <div class="contact-item">
+                        <strong>Home Institution</strong>
+                        Rudolf Peierls Centre for Theoretical Physics<br>
+                        University of Oxford
+                    </div>
+                </div>
+                <div>
+                    <div class="contact-item">
+                        <strong>Google Scholar</strong>
+                        <a target="_blank" href="https://scholar.google.com/citations?user=y5kPYcUAAAAJ">5,000+ citations · h-index: 38</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Oxford Profile</strong>
+                        <a target="_blank" href="https://www.physics.ox.ac.uk/our-people/reichherzer">physics.ox.ac.uk/our-people/reichherzer</a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>NASA/ADS</strong>
+                        <a target="_blank" href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=first_author%3A%22Reichherzer%2C%20Patrick%22&sort=date%20desc%2C%20bibcode%20desc&p_=0">First-author publications</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Patrick Reichherzer</p>
+        </footer>
+    </main>
+
+</body>
+</html>
